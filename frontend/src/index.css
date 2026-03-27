@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-dim: #0b1326;
+    --bg-canvas: #131b2e;
+    --bg-surface: #2d3449;
+    --primary: #c0c1ff;
+    --primary-glow: #4b4dd8;
+    --secondary: #ffb0cd;
+    --secondary-glow: #aa0266;
+    --text-main: #dae2fd;
+    --text-muted: #c7c4d8;
+    --outline: #464555;
+    
+    color: var(--text-main);
+    background-color: var(--bg-dim);
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    @apply min-h-screen antialiased;
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+      var(--bg-dim);
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-white;
+  }
+
+  h1, h2, h3, h4, .display-font {
+    font-family: "Manrope", sans-serif;
+    @apply tracking-tight;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/5 bg-white/[0.03] backdrop-blur-xl;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-outline/20 bg-bg-surface/60 p-5 shadow-2xl backdrop-blur-md;
+    background-color: rgba(45, 52, 73, 0.6);
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-glow px-5 py-2.5 font-semibold text-bg-dim transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-primary/20;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center rounded-xl border border-primary/20 bg-white/5 px-5 py-2.5 font-semibold text-primary transition-all hover:bg-primary/10 active:scale-95;
+  }
+
+  .accent-indicator {
+    @apply absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-secondary shadow-[0_0_12px_rgba(255,176,205,0.6)];
+  }
+
+  .metric-card {
+    @apply glass flex flex-col gap-2 p-5 transition-transform hover:-translate-y-1;
+  }
+
+  /* --- UTILITY EXTENSIONS --- */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(192, 193, 255, 0.1);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(192, 193, 255, 0.2);
+  }
+
+  .shadow-glow-primary {
+    box-shadow: 0 0 15px rgba(192, 193, 255, 0.4);
+  }
+
+  .shadow-glow-secondary {
+    box-shadow: 0 0 15px rgba(255, 176, 205, 0.4);
+  }
+}
